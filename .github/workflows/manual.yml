@@ -1,0 +1,34 @@
+name: Manual workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Ім'я для привітання (Executer = пропустити привітання)"
+        required: false
+        default: "Executer"
+
+jobs:
+  first_job:
+    name: Run first Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: First
+        run: echo "First job виконано"
+
+      - name: Send greeting   # виконується лише коли передано ім'я
+        if: github.event.inputs.name != 'Executer'
+        run: echo "Hello ${{ github.event.inputs.name }}"
+
+      - name: Skipped when default name
+        if: github.event.inputs.name == 'Executer'
+        run: echo "Ім'я не передано, привітання пропущено"
+
+  second_job:
+    name: Run Second Job
+    runs-on: ubuntu-latest
+    # ⭐ умова на рівні завдання: виконується лише якщо передано ім'я
+    if: github.event.inputs.name != 'Executer'
+    steps:
+      - name: Second
+        run: echo "Second job виконано для ${{ github.event.inputs.name }}"

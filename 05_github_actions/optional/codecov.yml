@@ -1,0 +1,27 @@
+# ДОДАТКОВО: скопіюйте в .github/workflows/codecov.yml після налаштування codecov.io
+name: Coverage
+
+on: [push]
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 05_github_actions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install pytest coverage
+      - name: Generate Report
+        run: |
+          coverage run -m pytest
+          coverage xml
+      - name: Upload Coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          directory: 05_github_actions/
+          token: ${{ secrets.CODECOV_TOKEN }}

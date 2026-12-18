@@ -1,0 +1,17 @@
+name: Scheduled workflow
+
+on:
+  schedule:
+    # щосереди о 15:00 UTC (хв год день місяць день_тижня; 3 = середа)
+    - cron: "0 15 * * 3"
+  workflow_dispatch:   # дозволяє запустити один раз вручну для перевірки
+
+jobs:
+  scheduled_job:
+    name: Run scheduled Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print time
+        run: |
+          echo "Запуск за розкладом (середа, 15:00 UTC)"
+          date

@@ -1,6 +1,4 @@
-"""Навмисно зламаний тест для завдання 🔥.
-Запуск: pytest broken_demo.py -x --tb=short
-"""
+
 from app import Figure
 
 

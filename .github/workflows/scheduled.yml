@@ -2,10 +2,8 @@ name: Scheduled workflow
 
 on:
   schedule:
-    # щосереди о 15:00 UTC (хв год день місяць день_тижня; 3 = середа)
     - cron: "0 15 * * 3"
-  workflow_dispatch:   # дозволяє запустити один раз вручну для перевірки
-
+  workflow_dispatch: 
 jobs:
   scheduled_job:
     name: Run scheduled Job
